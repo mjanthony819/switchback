@@ -17,7 +17,7 @@ import {
 } from '@/lib/graph'
 import { formatMeters, formatMinutes, haversine } from '@/lib/geo'
 import {
-  BARRIER_KINDS, loadReports, saveReport, confirmReport, overridesFor, ageLabel,
+  BARRIER_KINDS, loadReports, saveReport, confirmReport, ageLabel,
   type BarrierKind, type BarrierReport,
 } from '@/lib/reports'
 
@@ -51,6 +51,19 @@ function defaultPair(data: AreaData): [number, number] {
   const b = find(/computer science and automation/i) ?? find(/library|physics|chemistry|department/i) ?? pois[pois.length - 1]
   if (a && b && a.i !== b.i) return [a.i, b.i]
   return [pois[0].i, pois[Math.min(pois.length - 1, Math.floor(pois.length / 2))].i]
+}
+
+function buildOverrides(graph: Graph, reports: BarrierReport[]): Map<string, number> {
+  const map = new Map<string, number>()
+  for (const r of reports) {
+    const penalty = r.kind === 'blocked' || r.kind === 'steps' ? -1 : r.kind === 'kerb' ? 15 : 40
+    for (const e of graph.edges) {
+      const a = graph.data.nodes[e.a]
+      const b = graph.data.nodes[e.b]
+      if (haversine(r.lat, r.lon, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2) <= 14) map.set(e.key, penalty)
+    }
+  }
+  return map
 }
 
 function nearestEdge(graph: Graph, lat: number, lon: number, candidates?: Graph['edges']) {
@@ -120,7 +133,7 @@ export default function App() {
     }
   }, [data, graph, areaId])
 
-  const overrides = useMemo(() => overridesFor(reports), [reports])
+  const overrides = useMemo(() => (graph ? buildOverrides(graph, reports) : new Map<string, number>()), [graph, reports])
 
   const route = useMemo<Route | null>(() => {
     if (!graph || fromNode === null || toNode === null) return null
@@ -178,7 +191,7 @@ export default function App() {
       confirms: 1,
     }
     const nextReports = saveReport(report)
-    const after = findRoute(graph, fromNode, toNode, profile, overridesFor(nextReports))
+    const after = findRoute(graph, fromNode, toNode, profile, buildOverrides(graph, nextReports))
     if (after && route) {
       setChange({ meters: Math.round(after.meters - route.meters), minutes: Math.round(after.minutes - route.minutes) })
     }
