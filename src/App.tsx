@@ -53,16 +53,17 @@ function defaultPair(data: AreaData): [number, number] {
   return [pois[0].i, pois[Math.min(pois.length - 1, Math.floor(pois.length / 2))].i]
 }
 
-function nearestEdge(graph: Graph, lat: number, lon: number) {
-  let best = graph.edges[0]
+function nearestEdge(graph: Graph, lat: number, lon: number, candidates?: Graph['edges']) {
+  const pool = candidates ?? graph.edges
+  let best = pool[0]
   let bestD = Infinity
-  for (const e of graph.edges) {
+  for (const e of pool) {
     const a = graph.data.nodes[e.a]
     const b = graph.data.nodes[e.b]
     const d = haversine(lat, lon, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
     if (d < bestD) { bestD = d; best = e }
   }
-  return best
+  return { edge: best, distance: bestD }
 }
 
 export default function App() {
@@ -152,15 +153,16 @@ export default function App() {
       setToNode(nearestNode(graph, lat, lon))
       setPickMode('none')
     } else if (pickMode === 'barrier') {
-      const edge = nearestEdge(graph, lat, lon)
-      const a = graph.data.nodes[edge.a]
-      const b = graph.data.nodes[edge.b]
-      setDraft({ lat: (a[0] + b[0]) / 2, lon: (a[1] + b[1]) / 2, edgeKey: edge.key })
+      const onRoute = route ? nearestEdge(graph, lat, lon, route.steps.map((s) => s.edge)) : null
+      const pick = onRoute && onRoute.distance < 40 ? onRoute.edge : nearestEdge(graph, lat, lon).edge
+      const a = graph.data.nodes[pick.a]
+      const b = graph.data.nodes[pick.b]
+      setDraft({ lat: (a[0] + b[0]) / 2, lon: (a[1] + b[1]) / 2, edgeKey: pick.key })
       setKind('steps')
       setNote('')
       setPickMode('none')
     }
-  }, [graph, pickMode])
+  }, [graph, pickMode, route])
 
   const commitBarrier = () => {
     if (!graph || !draft || fromNode === null || toNode === null) return
