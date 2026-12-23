@@ -398,7 +398,21 @@ export default function App() {
                               {s.unknown ? ' · surface not recorded' : ''}
                             </div>
                           </div>
-                          <div className="seg-len">{formatMeters(s.edge.len)}</div>
+                          <div className="seg-len">
+                            {formatMeters(s.edge.len)}
+                            <button
+                              className="seg-flag"
+                              onClick={() => {
+                                const a = graph!.data.nodes[s.edge.a]
+                                const b = graph!.data.nodes[s.edge.b]
+                                setDraft({ lat: (a[0] + b[0]) / 2, lon: (a[1] + b[1]) / 2, edgeKey: s.edge.key })
+                                setKind('blocked')
+                                setNote('')
+                              }}
+                            >
+                              Flag
+                            </button>
+                          </div>
                         </li>
                       ))}
                     </ul>

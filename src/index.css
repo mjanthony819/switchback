@@ -323,3 +323,18 @@ h1 {
   .panel { max-height: none; }
   .panel-scroll { overflow: visible; padding: 20px 18px 40px; }
 }
+
+.seg-flag {
+  display: block;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 10.5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.seg-flag:hover { color: var(--signal); }
