@@ -318,8 +318,8 @@ h1 {
 
 @media (max-width: 860px) {
   .app { height: auto; min-height: 100%; }
-  .split { display: block; }
-  .map-wrap { height: 42vh; min-height: 260px; }
+  .split { display: flex; flex-direction: column; }
+  .map-wrap { order: -1; height: 42vh; min-height: 260px; flex: none; }
   .panel { max-height: none; }
   .panel-scroll { overflow: visible; padding: 20px 18px 40px; }
 }
