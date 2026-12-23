@@ -21,7 +21,7 @@ function RouteSketch() {
         {[0, 1, 2, 3].map((i) => (
           <line key={i} x1="216" y1={126 + i * 12} x2="302" y2={126 + i * 12} stroke="#a9a495" strokeWidth="2" />
         ))}
-        <text x="259" y="196" textAnchor="middle" fontSize="10" fill="#6f6e62" letterSpacing="1.4">STEPS</text>
+        <text x="259" y="106" textAnchor="middle" fontSize="10" fill="#6f6e62" letterSpacing="1.4">STEPS</text>
       </g>
       <path d="M70 270 L216 270 L259 142 L302 270 L470 270" fill="none" stroke="#8b8578" strokeWidth="2" strokeDasharray="5 6" />
       <path d="M70 270 L120 270 L120 150 L120 96 L400 96 L400 230 L470 230" fill="none" stroke="#1d4a38" strokeWidth="3.5" strokeLinejoin="round" />
@@ -29,8 +29,8 @@ function RouteSketch() {
       <circle cx="470" cy="230" r="6" fill="#14140f" />
       <text x="70" y="296" fontSize="10" fill="#6f6e62" letterSpacing="1.4">START</text>
       <text x="432" y="256" fontSize="10" fill="#6f6e62" letterSpacing="1.4">FINISH</text>
-      <text x="330" y="118" fontSize="10" fill="#b23a2e" letterSpacing="1.2">SHORTEST, 210 M</text>
-      <text x="150" y="88" fontSize="10" fill="#1d4a38" letterSpacing="1.2">STEP-FREE, 290 M</text>
+      <text x="300" y="312" fontSize="10" fill="#b23a2e" letterSpacing="1.2">SHORTEST, 210 M</text>
+      <text x="150" y="78" fontSize="10" fill="#1d4a38" letterSpacing="1.2">STEP-FREE, 290 M</text>
     </svg>
   )
 }
