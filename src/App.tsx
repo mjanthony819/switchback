@@ -301,11 +301,11 @@ export default function App() {
                 <>
                   <div className="summary">
                     <div className="big">
-                      <AnimatedNumber value={route.meters} format={(n) => formatMeters(n).replace(/ (m|km)$/, '')} duration={0.7} />
+                      <AnimatedNumber value={route.meters} format={(n) => formatMeters(n).replace(/ (m|km)$/, '')} duration={0.7} startOnView={false} />
                       <small>{formatMeters(route.meters).endsWith('km') ? 'km' : 'm'}</small>
                     </div>
                     <div className="side">
-                      <div><AnimatedNumber value={route.minutes} format={(n) => formatMinutes(n)} duration={0.7} /></div>
+                      <div><AnimatedNumber value={route.minutes} format={(n) => formatMinutes(n)} duration={0.7} startOnView={false} /></div>
                       <div>at an easy walking pace</div>
                     </div>
                   </div>
