@@ -315,3 +315,11 @@ h1 {
   .cost-table { font-size: 12px; }
   .cost-table th, .cost-table td { padding: 7px 8px; }
 }
+
+@media (max-width: 860px) {
+  .app { height: auto; min-height: 100%; }
+  .split { display: block; }
+  .map-wrap { height: 42vh; min-height: 260px; }
+  .panel { max-height: none; }
+  .panel-scroll { overflow: visible; padding: 20px 18px 40px; }
+}
