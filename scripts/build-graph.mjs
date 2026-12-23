@@ -85,7 +85,7 @@ for (const w of ways) {
   if (inc) { flags |= B.inclineKnown; const v = parseFloat(inc); if (inc === 'steep' || inc === 'up' && false || (!isNaN(v) && Math.abs(v) >= 8)) flags |= B.steep; }
   if (t.kerb === 'raised' || t.kerb === 'high') flags |= B.kerb;
   if (t.wheelchair === 'no' || t.wheelchair === 'limited') flags |= B.wcLimited;
-  if (t.construction || t.access === 'no' || t.access === 'private') flags |= B.construction;
+  if (t.construction || t.access === 'no') flags |= B.construction;
   if (t.width) { const wd = parseFloat(t.width); if (!isNaN(wd) && wd < 1.2) flags |= B.narrow; }
   const crossing = t.footway === 'crossing' || t.highway === 'crossing' || !!t.crossing;
   if (crossing && t.tactile_paving !== 'yes') flags |= B.noTactile;
