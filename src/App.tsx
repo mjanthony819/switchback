@@ -34,7 +34,7 @@ function useAreaData(areaId: string) {
     let live = true
     setData(null)
     setError(null)
-    fetch(`${import.meta.env.BASE_URL}data/${areaId}.json`)
+    fetch(`${import.meta.env.BASE_URL}data/${areaId}.json?v=2026-12-24b`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((json: AreaData) => { if (live) setData(json) })
       .catch((e: Error) => { if (live) setError(e.message) })
