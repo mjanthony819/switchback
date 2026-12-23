@@ -93,14 +93,18 @@ export default function App() {
     if (qa && AREAS.some((a) => a.id === qa) && qa !== areaId) { setAreaId(qa); return }
     const qp = q.get('p') as ProfileId | null
     if (qp && PROFILES.some((p) => p.id === qp)) setProfile(qp)
-    const qf = Number(q.get('f'))
-    const qt = Number(q.get('t'))
-    if (Number.isInteger(qf) && qf > 0 && qf < data.nodes.length) setFromNode(qf)
-    if (Number.isInteger(qt) && qt > 0 && qt < data.nodes.length) setToNode(qt)
-    if (!Number.isInteger(qf) || !Number.isInteger(qt)) {
+    const rawF = q.get('f')
+    const rawT = q.get('t')
+    const qf = rawF === null ? NaN : Number(rawF)
+    const qt = rawT === null ? NaN : Number(rawT)
+    const okF = Number.isInteger(qf) && qf > 0 && qf < data.nodes.length
+    const okT = Number.isInteger(qt) && qt > 0 && qt < data.nodes.length
+    if (okF) setFromNode(qf)
+    if (okT) setToNode(qt)
+    if (!okF || !okT) {
       const [a, b] = defaultPair(data)
-      setFromNode(a)
-      setToNode(b)
+      if (!okF) setFromNode(a)
+      if (!okT) setToNode(b)
     }
   }, [data, graph, areaId])
 

@@ -49,7 +49,9 @@ export default function MapView({ graph, data, route, alt, reports, pickMode, on
     });
     map.current = m;
     drawn.current = L.layerGroup().addTo(m);
-    setTimeout(() => m.invalidateSize(), 120);
+    const refit = () => { m.invalidateSize(); m.fitBounds([[s, w], [n, e]], { padding: [24, 24] }); };
+    setTimeout(refit, 200);
+    setTimeout(refit, 900);
     return () => {
       m.remove();
       map.current = null;
