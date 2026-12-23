@@ -49,9 +49,14 @@ export default function MapView({ graph, data, route, alt, reports, pickMode, on
     });
     map.current = m;
     drawn.current = L.layerGroup().addTo(m);
-    const refit = () => { m.invalidateSize(); m.fitBounds([[s, w], [n, e]], { padding: [24, 24] }); };
-    setTimeout(refit, 200);
-    setTimeout(refit, 900);
+    const refit = () => {
+      m.invalidateSize();
+      m.fitBounds([[s, w], [n, e]], { padding: [24, 24], maxZoom: 17, animate: false });
+      if (m.getZoom() < 14) m.setView([(s + n) / 2, (w + e) / 2], 16, { animate: false });
+    };
+    setTimeout(refit, 150);
+    setTimeout(refit, 700);
+    setTimeout(refit, 1600);
     return () => {
       m.remove();
       map.current = null;

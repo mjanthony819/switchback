@@ -102,9 +102,19 @@ export default function App() {
     if (okF) setFromNode(qf)
     if (okT) setToNode(qt)
     if (!okF || !okT) {
+      const g = buildGraph(data)
       const [a, b] = defaultPair(data)
-      if (!okF) setFromNode(a)
-      if (!okT) setToNode(b)
+      const reachable = findRoute(g, a, b, 'wheelchair')
+      if (reachable) {
+        if (!okF) setFromNode(a)
+        if (!okT) setToNode(b)
+      } else {
+        const start = data.pois.find((x) => /main building|admin|central/i.test(x.n)) ?? data.pois[0]
+        const target = data.pois.find((x) => x.i !== start.i && findRoute(g, start.i, x.i, 'wheelchair'))
+        if (!okF) setFromNode(start.i)
+        if (!okT && target) setToNode(target.i)
+        else if (!okT) setToNode(b)
+      }
     }
   }, [data, graph, areaId])
 
@@ -257,7 +267,22 @@ export default function App() {
             <div className="section">
               <div className="section-label"><span>This route</span><span>{profileDef.label}</span></div>
               {error && <p className="hint">Map data failed to load ({error}).</p>}
-              {!route && !error && <p className="note">Choose two points to see a route.</p>}
+              {!route && !error && fromNode !== null && toNode !== null && (
+                <div>
+                  <p className="note">
+                    No step-free route joins these two points: every path between them crosses steps or a
+                    blocked segment. That is an answer too, and the map below still shows the network.
+                  </p>
+                  <div style={{ marginTop: 10 }}>
+                    <Button variant="secondary" size="sm" onClick={() => setProfile('everyone')}>
+                      Show the shortest walk instead
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {!route && !error && (fromNode === null || toNode === null) && (
+                <p className="note">Choose two points to see a route.</p>
+              )}
               {route && (
                 <>
                   <div className="summary">
