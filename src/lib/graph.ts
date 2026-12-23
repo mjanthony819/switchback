@@ -171,7 +171,7 @@ export function route(graph: Graph, startNode: number, endNode: number, profile:
     if (has(f, F.noTactile)) warnings.push('Crossing, no tactile paving');
     if (has(f, F.narrow)) warnings.push('Narrow passage');
     if (has(f, F.wcLimited)) warnings.push('Limited wheelchair access');
-    const unknown = !has(f, F.surfaceKnown) || !has(f, F.inclineKnown);
+    const unknown = !has(f, F.surfaceKnown);
     steps.push({ edge, from: prevNode[cur], to: cur, warnings, unknown });
     path.push(prevNode[cur]);
     cur = prevNode[cur];

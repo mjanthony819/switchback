@@ -10,6 +10,7 @@ import { AnimatedNumber } from '@/components/motion/animated-number'
 import { ActionSwapBlurButton } from '@/components/motion/action-swap-blur'
 import { Alert, AlertContent, AlertTitle } from '@/components/motion/alert'
 import MapView from '@/components/MapView'
+import SiteHeader from '@/components/SiteHeader'
 import {
   buildGraph, nearestNode, route as findRoute, PROFILES, F, has,
   type AreaData, type Graph, type ProfileId, type Route,
@@ -46,8 +47,8 @@ function useAreaData(areaId: string) {
 function defaultPair(data: AreaData): [number, number] {
   const pois = data.pois
   const find = (re: RegExp) => pois.find((p) => re.test(p.n))
-  const a = find(/main building|admin|central office/i) ?? pois[0]
-  const b = find(/library|physics|chemistry|hostel|department/i) ?? pois[pois.length - 1]
+  const a = find(/aryabhatta hostel/i) ?? find(/main building|admin|central office/i) ?? pois[0]
+  const b = find(/computer science and automation/i) ?? find(/library|physics|chemistry|department/i) ?? pois[pois.length - 1]
   if (a && b && a.i !== b.i) return [a.i, b.i]
   return [pois[0].i, pois[Math.min(pois.length - 1, Math.floor(pois.length / 2))].i]
 }
@@ -109,7 +110,7 @@ export default function App() {
         if (!okF) setFromNode(a)
         if (!okT) setToNode(b)
       } else {
-        const start = data.pois.find((x) => /main building|admin|central/i.test(x.n)) ?? data.pois[0]
+        const start = data.pois.find((x) => /aryabhatta hostel|main building|admin|central/i.test(x.n)) ?? data.pois[0]
         const target = data.pois.find((x) => x.i !== start.i && findRoute(g, start.i, x.i, 'wheelchair'))
         if (!okF) setFromNode(start.i)
         if (!okT && target) setToNode(target.i)
@@ -134,7 +135,7 @@ export default function App() {
 
   useEffect(() => {
     if (fromNode === null || toNode === null) return
-    setShareUrl(`${window.location.origin}${window.location.pathname}?a=${areaId}&p=${profile}&f=${fromNode}&t=${toNode}`)
+    setShareUrl(`${window.location.origin}${import.meta.env.BASE_URL}app/?a=${areaId}&p=${profile}&f=${fromNode}&t=${toNode}`)
   }, [areaId, profile, fromNode, toNode])
 
   const poiOptions = useMemo(
@@ -191,9 +192,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="brand">Switchback<span>step-free routing for campuses</span></div>
-        <div className="spacer" />
+      <SiteHeader active="app">
         <div className="area-pick" role="group" aria-label="Campus">
           {AREAS.map((a) => (
             <button
@@ -206,7 +205,7 @@ export default function App() {
             </button>
           ))}
         </div>
-      </header>
+      </SiteHeader>
 
       <div className="split">
         <aside className="panel">
